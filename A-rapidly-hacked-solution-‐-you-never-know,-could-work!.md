@@ -3,30 +3,42 @@
 ***
 ***
 
-**To solve this problem,** we need to create a function get_next_line that 
+**To solve this problem,** 
+we need to create a function get_next_line that 
 reads a line from a file descriptor each time it is called. 
 The function should handle different buffer sizes and efficiently manage 
 memory while adhering to specific constraints.
 ***
 ### Approach
-Static Variable: Use a static variable to retain data between successive 
-calls to get_next_line. This allows the function to remember leftover data
-from previous reads.
 
-Reading in Chunks: Read data from the file descriptor in chunks defined by 
-BUFFER_SIZE. This avoids reading the entire file at once and handles large 
-files efficiently.
+* Static Variable:
 
-Line Extraction: After each read, check the static buffer for a newline 
-character. If found, extract the line up to the newline and keep the remaining
-data in the static buffer for subsequent calls.
+       Use a static variable to retain data between successive 
+       calls to get_next_line. This allows the function to remember leftover data
+       from previous reads.
 
-Memory Management: Properly manage memory allocation and deallocation to 
-prevent leaks. Use helper functions for string operations to keep the code
-modular and clean.
+* Reading in Chunks:
 
-Edge Cases: Handle cases where the file ends without a newline, very large 
-buffer sizes, and correct error checking for file operations.
+       Read data from the file descriptor in chunks defined by 
+       BUFFER_SIZE. This avoids reading the entire file at once and handles large 
+       files efficiently.
+
+* Line Extraction:
+
+       After each read, check the static buffer for a newline 
+       character. If found, extract the line up to the newline and keep the remaining
+       data in the static buffer for subsequent calls.
+
+* Memory Management:
+
+        Properly manage memory allocation and deallocation to 
+        prevent leaks. Use helper functions for string operations to keep the code
+        modular and clean.
+
+* Edge Cases:
+
+        Handle cases where the file ends without a newline, very large 
+        buffer sizes, and correct error checking for file operations.
 
 ### Solution Code
 
@@ -209,22 +221,36 @@ char	*ft_strjoin_free(char *s1, char *s2)
 ```
 
 ### Explanation
-Static Variable: The static buffer retains data between function calls, 
+* Static Variable:
+
+ The static buffer retains data between function calls, 
 allowing partial reads to be accumulated until a newline is found.
 
-**Reading in Chunks:** The read_buffer function reads data into a temporary buffer,
-which is then appended to the static buffer using ft_strjoin_free.
+* *Reading in Chunks:
 
-**Line Extraction:** The extract_line function checks for a newline in the static 
-buffer. If found, it splits the line and updates the static buffer with the 
-remaining data.
+       The read_buffer function reads data into a temporary buffer,
+       which is then appended to the static buffer using ft_strjoin_free.
 
-**Memory Management:** Helper functions handle string operations and memory 
-management, ensuring no leaks. The ft_strjoin_free function safely joins 
-strings and frees old buffers.
+* Line Extraction:
 
-**Edge Cases:** Handles EOF, lines without terminating newlines, and varying buffer
-sizes by efficiently managing reads and memory.
+       The extract_line function checks for a newline in the static 
+       buffer. If found, it splits the line and updates the static buffer with the 
+       remaining data.
+
+* Memory Management:
+
+       Helper functions handle string operations and memory 
+       management, ensuring no leaks. 
+
+       The ft_strjoin_free function safely joins 
+       strings and frees old buffers.
+
+* Edge Cases:
+
+       Handles EOF, lines without terminating newlines, and varying buffer
+       sizes by efficiently managing reads and memory.
+
+***
 
 This approach ensures efficient reading and memory usage, adhering to the 
 problem constraints and School 42's norm requirements.
