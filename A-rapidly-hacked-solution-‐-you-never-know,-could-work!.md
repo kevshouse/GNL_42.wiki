@@ -31,7 +31,7 @@ buffer sizes, and correct error checking for file operations.
 ### Solution Code
 
 ```c
-get_next_line.h
+// get_next_line.h
 
 #ifndef GET_NEXT_LINE_H
 # define GET_NEXT_LINE_H
@@ -49,7 +49,7 @@ size_t	ft_strlcpy(char *dst, const char *src, size_t dstsize);
 #endif
 ```
 ```c
-get_next_line.c
+// get_next_line.c
 #include "get_next_line.h"
 
 static char	*extract_line(char **static_buffer)
